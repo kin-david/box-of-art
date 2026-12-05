@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOX OR ART — Create. Market. Grow. | Digital Creative Agency & Ecosystem</title>
+  
+  <!-- Cormorant Garamond & Plus Jakarta Sans (Exact Match to Mockup Typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+
+  <!-- =========================================================================
+       CANVAS WRAPPER (Dribbble/Behance Mockup Presentation Frame)
+       ========================================================================= -->
+  <div class="canvas-wrapper" id="canvasWrapper">
+    
+    <!-- Top Presentation Banner (Toggle Fullscreen & Lighting Atmosphere) -->
+    <header class="presentation-banner">
+      <div class="presentation-info">
+        <span class="live-dot"></span>
+        <span class="presentation-title"><strong>Box or Art</strong> &bull; Creative Agency &bull; Brand Showcase &bull; Marketplace &bull; Software Ecosystem</span>
+        <span class="slogan-badge">Create. Market. Grow.</span>
+      </div>
+      <div class="presentation-actions">
+        <button id="toggleFrameBtn" class="pill-btn-ghost" title="Toggle Framed Canvas vs Edge-to-Edge Fullscreen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+          <span id="frameBtnText">Expand Fullscreen</span>
+        </button>
+        <button id="toggleThemeBtn" class="pill-btn-ghost" title="Switch Atmospheric Lighting Mode (Daylight Stone / Obsidian Evening)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="themeBtnText">Atmosphere</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Platform Application Window Frame -->
+    <main class="app-frame" id="appFrame">
+      
+      <!-- Architectural / Scenic Background & Dynamic Atmospheric Layers -->
+      <div class="hero-backdrop" id="heroBackdrop">
+        <div class="backdrop-image" id="backdropImage"></div>
+        <div class="backdrop-gradient-overlay"></div>
+        <div class="backdrop-mist"></div>
+      </div>
+
+      <!-- =========================================================================
+           TOP FLOATING CAPSULE NAVBAR (Exact Match to Mockup)
+           ========================================================================= -->
+      <header class="app-navbar" id="appNavbar">
+        <!-- Logo -->
+        <a href="#home" class="brand-logo" onclick="appState.switchView('home')" aria-label="Box or Art Homepage">
+          <div class="brand-monogram">
+            <span class="mono-char">B</span>
+            <span class="mono-char alt">A</span>
+            <span class="mono-dot">.</span>
+          </div>
+          <span class="brand-name">BOX OR ART</span>
+        </a>
+
+        <!-- Center Floating Pill Menu -->
+        <nav class="nav-pill-capsule" aria-label="Main Navigation">
+          <button class="nav-link active" data-view="home" onclick="appState.switchView('home')">Home</button>
+          <button class="nav-link" data-view="shop" onclick="appState.switchView('shop')">Shop</button>
+          <button class="nav-link" data-view="brands" onclick="appState.switchView('brands')">Our Brands</button>
+          <button class="nav-link" data-view="services" onclick="appState.switchView('services')">Services</button>
+          <button class="nav-link" data-view="downloads" onclick="appState.switchView('downloads')">Downloads</button>
+          <button class="nav-link" data-view="about" onclick="appState.switchView('about')">About</button>
+          <button class="nav-link" data-view="contact" onclick="appState.openInquiryModal()">Contact</button>
+        </nav>
+
+        <!-- Right Quick Actions -->
+        <div class="nav-actions">
+          <button class="icon-circle-btn search-trigger" id="searchTriggerBtn" title="Universal Search (Cmd+K)" aria-label="Search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button class="icon-circle-btn cart-trigger" id="cartTriggerBtn" title="Shopping Cart" aria-label="Shopping Cart">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-badge-count" id="cartCountBadge">0</span>
+          </button>
+          
+          <button class="cta-pill-dark" id="startProjectBtn" onclick="appState.openInquiryModal()">
+            <span>Start a Project</span>
+            <div class="cta-circle-arrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </div>
+          </button>
+        </div>
+      </header>
+
+      <!-- =========================================================================
+           LEFT FLOATING VERTICAL DOCK (Exact Match to Mockup)
+           ========================================================================= -->
+      <aside class="floating-left-dock" aria-label="Quick Actions Dock">
+        <div class="dock-container">
+          <button class="dock-item active" data-view="home" onclick="appState.switchView('home')" data-tooltip="Home Overview" aria-label="Home Overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </button>
+
+          <button class="dock-item" data-view="shop" onclick="appState.switchView('shop')" data-tooltip="Multi-Brand Marketplace" aria-label="Marketplace">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </button>
+
+          <button class="dock-item" data-view="brands" onclick="appState.switchView('brands')" data-tooltip="Our Client Brands" aria-label="Our Brands">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </button>
+
+          <button class="dock-item" data-view="services" onclick="appState.switchView('services')" data-tooltip="4 Core Services" aria-label="Services">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </button>
+
+          <button class="dock-item" data-view="downloads" onclick="appState.switchView('downloads')" data-tooltip="Downloads &amp; Apps" aria-label="Downloads">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+
+          <button class="dock-item" id="dockMessagesBtn" data-view="messages" onclick="appState.openSendMessageModal()" data-tooltip="Send a Message" aria-label="Send a Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </button>
+
+          <div class="dock-divider"></div>
+
+          <!-- Mini Flagship Preview Avatar -->
+          <button class="dock-avatar-preview" id="dockAvatarBtn" onclick="appState.switchView('downloads')" data-tooltip="Box of Art Flagship Suite" aria-label="Box of Art Suite">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=120&q=80" alt="Box of Art preview" />
+          </button>
+
+          <!-- Bottom Watch Showreel Dock Trigger -->
+          <button class="dock-showreel-btn showreel-trigger" id="dockShowreelBtn" onclick="appState.openShowreelModal()" data-tooltip="Watch Creative Studio Reel" aria-label="Watch Showreel">
+            <div class="dock-play-circle">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </div>
+            <span class="dock-showreel-label">Watch<br>Showreel</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =========================================================================
+           TOP-RIGHT CORNER EDITORIAL LABELS (Exact Match to Mockup)
+           ========================================================================= -->
+      <aside class="hero-top-right-traits" aria-hidden="true">
+        <span class="trait-tag">CREATE</span>
+        <span class="trait-tag">MARKET</span>
+        <span class="trait-tag">GROW</span>
+        <span class="trait-tag">INNOVATE</span>
+      </aside>
+
+      <!-- =========================================================================
+           MAIN VIEW 1: HERO STAGE & BOTTOM CARDS (Exact Match to Mockup Dashboard)
+           ========================================================================= -->
+      <section class="hero-stage active-view" id="viewHome">
+        
+        <!-- Left Hero Text Group -->
+        <div class="hero-text-block">
+          <p class="category-eyebrow">DIGITAL AGENCY &mdash; BRAND MARKETPLACE &mdash; APPLICATIONS</p>
+          
+          <h1 class="hero-headline">
+            Create.<br>
+            Market. Grow.
+          </h1>
+
+          <p class="hero-subtext">
+            We develop bespoke digital solutions, scale iconic client brands, power unified marketplaces, and engineer proprietary creative software.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="hero-cta-group">
+            <button class="hero-btn-dark" onclick="appState.switchView('shop')">
+              <span>Explore Our Work</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+
+            <button class="hero-btn-play showreel-trigger" onclick="appState.openShowreelModal()">
+              <div class="play-circle">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </div>
+              <span>Watch Showreel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             BOTTOM THREE FLOATING CARDS (Signature Mockup Layout)
+             ===================================================================== -->
+        <div class="bottom-floating-cards-row">
+          
+          <!-- Card 1: Featured Project / Brand Card with Navigation & Avatars -->
+          <article class="featured-project-card" id="featuredBrandCard">
+            <div class="project-thumb-container" onclick="appState.triggerFeaturedAction()">
+              <img id="featuredCardImg" src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=480&q=80" alt="Featured Brand" class="project-thumb-image" />
+              <div class="thumb-corner-badge">FEATURED BRAND</div>
+            </div>
+
+            <div class="project-info-block">
+              <div class="project-header-meta">
+                <span class="project-counter" id="featuredCounter">01 / 04</span>
+              </div>
+
+              <h2 class="project-name" id="featuredTitle">Aura Craft Studio</h2>
+              <p class="project-description" id="featuredDesc">
+                An omnichannel luxury lifestyle platform with custom inventory sync and automated commerce funnels.
+              </p>
+
+              <div class="project-bottom-row">
+                <a href="#shop" class="view-project-link" id="featuredViewLink" onclick="appState.triggerFeaturedAction()">
+                  <span id="featuredLinkText">Explore Brand Products</span>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+
+                <!-- Avatar stack -->
+                <div class="team-avatar-stack" aria-label="Engineering team attribution">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Team member" class="avatar-circle">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&q=80" alt="Team member" class="avatar-circle">
+                  <div class="avatar-circle count">+3</div>
+                </div>
+
+                <!-- Navigation Dots & Arrows -->
+                <div class="project-slider-controls">
+                  <div class="slider-dashes" id="featuredDashes">
+                    <span class="dash active"></span>
+                    <span class="dash"></span>
+                    <span class="dash"></span>
+                    <span class="dash"></span>
+                  </div>
+                  <div class="arrow-buttons">
+                    <button class="slider-arrow-btn" id="prevFeaturedBtn" onclick="appState.prevFeatured()" aria-label="Previous Brand">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                    </button>
+                    <button class="slider-arrow-btn" id="nextFeaturedBtn" onclick="appState.nextFeatured()" aria-label="Next Brand">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Stats & Key Metrics (Middle Pill Card) -->
+          <div class="stats-capsule-card">
+            <div class="stat-col" onclick="appState.switchView('services')">
+              <div class="stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="22.01"></line><line x1="15" y1="22" x2="15" y2="22.01"></line><line x1="9" y1="6" x2="15" y2="6"></line><line x1="9" y1="10" x2="15" y2="10"></line></svg>
+              </div>
+              <div class="stat-num">4 Core</div>
+              <div class="stat-label">Digital Services</div>
+            </div>
+
+            <div class="stat-col" onclick="appState.switchView('brands')">
+              <div class="stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div class="stat-num">18+ Brands</div>
+              <div class="stat-label">Systems Built</div>
+            </div>
+
+            <div class="stat-col" onclick="appState.switchView('downloads')">
+              <div class="stat-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+              </div>
+              <div class="stat-num">100% In-House</div>
+              <div class="stat-label">Spring Boot &amp; Cloud</div>
+            </div>
+          </div>
+
+          <!-- Card 3: Obsidian Dark Call-To-Action (Right Card) -->
+          <div class="vision-cta-card" onclick="appState.openInquiryModal()">
+            <div class="vision-cta-top">
+              <div class="vision-avatar">
+                <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=120&q=80" alt="Box or Art Studio">
+              </div>
+              <div class="vision-arrow-circle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="vision-cta-bottom">
+              <h3>Bring Your Vision To Life</h3>
+              <p>Let's engineer a digital platform that defines your industry.</p>
+            </div>
+          </div>
+
+        </div> <!-- /bottom-floating-cards-row -->
+
+      </section> <!-- /viewHome -->
+
+
+      <!-- =========================================================================
+           VIEW 2: SHOP (MULTI-BRAND MARKETPLACE OVERLAY PANEL)
+           ========================================================================= -->
+      <section class="platform-content-panel" id="viewShop">
+        <div class="panel-header-bar">
+          <div class="panel-breadcrumb">
+            <button class="back-dashboard-btn" onclick="appState.switchView('home')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Overview</span>
+            </button>
+            <span class="breadcrumb-separator">&bull;</span>
+            <span class="breadcrumb-current">Multi-Brand Shop &amp; Marketplace</span>
+          </div>
+
+          <div class="panel-tag-slogan">Create. Market. Grow.</div>
+        </div>
+
+        <div class="panel-scrollable-body">
+          <div class="section-header">
+            <div class="section-eyebrow">UNIFIED BRAND MARKETPLACE</div>
+            <h2 class="section-title">Shop Client Products &amp; Associated Brands</h2>
+            <p class="section-subtitle">
+              Box or Art is the central hub connecting customers to our partner businesses. 
+              Select any brand to <strong>Visit their Standalone Website</strong> or <strong>Explore &amp; Buy via Platform</strong>.
+            </p>
+          </div>
+
+          <!-- Brand Filters & Search Bar -->
+          <div class="shop-filter-bar">
+            <div class="filter-group">
+              <span class="filter-label">Filter by Brand:</span>
+              <div class="filter-pills" id="brandFilterPills">
+                <button class="pill-filter active" data-brand="all">All Brands</button>
+                <button class="pill-filter" data-brand="Aura Craft">Aura Craft</button>
+                <button class="pill-filter" data-brand="Nexora Tech">Nexora Tech</button>
+                <button class="pill-filter" data-brand="Vanguard Audio">Vanguard Audio</button>
+                <button class="pill-filter" data-brand="Velvet &amp; Stone">Velvet &amp; Stone</button>
+                <button class="pill-filter" data-brand="Box or Art Originals">Box or Art Originals</button>
+              </div>
+            </div>
+
+            <div class="filter-secondary-row">
+              <div class="search-box-inline">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="shopSearchInput" placeholder="Search products, brands, or categories...">
+              </div>
+
+              <div class="category-select-wrap">
+                <select id="categorySelect" aria-label="Product Category">
+                  <option value="all">All Categories</option>
+                  <option value="Hardware & Tech">Hardware &amp; Tech</option>
+                  <option value="Apparel & Lifestyle">Apparel &amp; Lifestyle</option>
+                  <option value="Audio Equipment">Audio Equipment</option>
+                  <option value="Art & Design Goods">Art &amp; Design Goods</option>
+                  <option value="Software & Licenses">Software &amp; Licenses</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Products Grid -->
+          <div class="products-grid" id="productsGrid">
+            <!-- Rendered dynamically via app.js -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================================================================
+           VIEW 3: OUR BRANDS (CLIENT BUSINESSES SHOWCASE PANEL)
+           ========================================================================= -->
+      <section class="platform-content-panel" id="viewBrands">
+        <div class="panel-header-bar">
+          <div class="panel-breadcrumb">
+            <button class="back-dashboard-btn" onclick="appState.switchView('home')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Overview</span>
+            </button>
+            <span class="breadcrumb-separator">&bull;</span>
+            <span class="breadcrumb-current">Associated Client Brands</span>
+          </div>
+
+          <div class="panel-tag-slogan">Ecosystem Showcase</div>
+        </div>
+
+        <div class="panel-scrollable-body">
+          <div class="section-header">
+            <div class="section-eyebrow">SYSTEMS DEVELOPED BY BOX OR ART</div>
+            <h2 class="section-title">Businesses Engineered in Our Studio</h2>
+            <p class="section-subtitle">
+              We partner with forward-thinking founders to build complete digital ecosystems — from bespoke e-commerce, custom Java Spring Boot backends, and brand identity to market dominance.
+            </p>
+          </div>
+
+          <div class="brands-showcase-grid" id="brandsGrid">
+            <!-- Rendered dynamically via app.js -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================================================================
+           VIEW 4: SERVICES (4 PILLARS & ESTIMATOR PANEL)
+           ========================================================================= -->
+      <section class="platform-content-panel" id="viewServices">
+        <div class="panel-header-bar">
+          <div class="panel-breadcrumb">
+            <button class="back-dashboard-btn" onclick="appState.switchView('home')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Overview</span>
+            </button>
+            <span class="breadcrumb-separator">&bull;</span>
+            <span class="breadcrumb-current">Professional Services</span>
+          </div>
+
+          <div class="panel-tag-slogan">Create. Market. Grow.</div>
+        </div>
+
+        <div class="panel-scrollable-body">
+          <div class="section-header">
+            <div class="section-eyebrow">FOUR SPECIALIZED DIVISIONS</div>
+            <h2 class="section-title">Complete Digital Creative &amp; Engineering Services</h2>
+            <p class="section-subtitle">
+              From initial brand identity to enterprise full-stack development, multi-channel performance marketing, and ongoing platform management.
+            </p>
+          </div>
+
+          <div class="services-quad-grid">
+            <!-- 1. Digital Marketing -->
+            <div class="service-pillar-card">
+              <div class="service-pillar-header">
+                <div class="service-pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                </div>
+                <span class="service-pillar-number">01</span>
+              </div>
+              <h3 class="service-pillar-title">Digital Marketing</h3>
+              <p class="service-pillar-desc">
+                High-converting growth campaigns, brand promotion, search engine optimization, paid media strategy, and social audience scaling.
+              </p>
+              <ul class="service-features-list">
+                <li><span class="check-icon">&check;</span> Multi-Channel Performance Ads</li>
+                <li><span class="check-icon">&check;</span> SEO, Content &amp; Brand Visibility</li>
+                <li><span class="check-icon">&check;</span> Social Audience Acceleration</li>
+                <li><span class="check-icon">&check;</span> Conversion Funnel Optimization</li>
+              </ul>
+              <button class="service-inquire-btn" onclick="appState.openServiceQuote('Digital Marketing')">
+                <span>Inquire About Marketing</span> &rarr;
+              </button>
+            </div>
+
+            <!-- 2. Development -->
+            <div class="service-pillar-card featured">
+              <div class="featured-badge">FLAGSHIP TECH</div>
+              <div class="service-pillar-header">
+                <div class="service-pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                </div>
+                <span class="service-pillar-number">02</span>
+              </div>
+              <h3 class="service-pillar-title">Development</h3>
+              <p class="service-pillar-desc">
+                Full-stack websites, high-performance Java &amp; Spring Boot architectures, custom MySQL databases, and cross-platform native software.
+              </p>
+              <ul class="service-features-list">
+                <li><span class="check-icon">&check;</span> Java 21 &amp; Spring Boot Microservices</li>
+                <li><span class="check-icon">&check;</span> Scalable MySQL &amp; Cloud Database Design</li>
+                <li><span class="check-icon">&check;</span> Bespoke E-Commerce &amp; Client Portals</li>
+                <li><span class="check-icon">&check;</span> Desktop &amp; Mobile Software Engineering</li>
+              </ul>
+              <button class="service-inquire-btn" onclick="appState.openServiceQuote('Development')">
+                <span>Inquire About Development</span> &rarr;
+              </button>
+            </div>
+
+            <!-- 3. Graphic Design -->
+            <div class="service-pillar-card">
+              <div class="service-pillar-header">
+                <div class="service-pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06M14.31 16H2.83M16.62 12l-5.74 9.94"></path></svg>
+                </div>
+                <span class="service-pillar-number">03</span>
+              </div>
+              <h3 class="service-pillar-title">Graphic Design</h3>
+              <p class="service-pillar-desc">
+                Iconic logos, complete brand guidelines, luxury packaging, UI/UX systems, and high-fidelity promotional media.
+              </p>
+              <ul class="service-features-list">
+                <li><span class="check-icon">&check;</span> Brand Identity, Logomarks &amp; Guidelines</li>
+                <li><span class="check-icon">&check;</span> UI/UX Digital Interface Systems</li>
+                <li><span class="check-icon">&check;</span> Physical Packaging &amp; Print Assets</li>
+                <li><span class="check-icon">&check;</span> Motion Graphics &amp; Visual Design</li>
+              </ul>
+              <button class="service-inquire-btn" onclick="appState.openServiceQuote('Graphic Design')">
+                <span>Inquire About Design</span> &rarr;
+              </button>
+            </div>
+
+            <!-- 4. Account Management -->
+            <div class="service-pillar-card">
+              <div class="service-pillar-header">
+                <div class="service-pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                </div>
+                <span class="service-pillar-number">04</span>
+              </div>
+              <h3 class="service-pillar-title">Account Management</h3>
+              <p class="service-pillar-desc">
+                Continuous technical oversight, server health management, catalog synchronization, security patches, and strategic growth reviews.
+              </p>
+              <ul class="service-features-list">
+                <li><span class="check-icon">&check;</span> 24/7 Server Health &amp; Security Uptime</li>
+                <li><span class="check-icon">&check;</span> Multi-Platform Catalog Synchronization</li>
+                <li><span class="check-icon">&check;</span> Ongoing Feature Sprints &amp; Backups</li>
+                <li><span class="check-icon">&check;</span> Dedicated Account Lead &amp; SLA Support</li>
+              </ul>
+              <button class="service-inquire-btn" onclick="appState.openServiceQuote('Account Management')">
+                <span>Inquire About Management</span> &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================================================================
+           VIEW 5: DOWNLOADS & APPLICATIONS (SOFTWARE HUB PANEL)
+           ========================================================================= -->
+      <section class="platform-content-panel" id="viewDownloads">
+        <div class="panel-header-bar">
+          <div class="panel-breadcrumb">
+            <button class="back-dashboard-btn" onclick="appState.switchView('home')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Overview</span>
+            </button>
+            <span class="breadcrumb-separator">&bull;</span>
+            <span class="breadcrumb-current">Proprietary Software Distribution</span>
+          </div>
+
+          <div class="panel-tag-slogan">Box or Art Suite</div>
+        </div>
+
+        <div class="panel-scrollable-body">
+          <div class="section-header">
+            <div class="section-eyebrow">ENGINEERED BY BOX OR ART</div>
+            <h2 class="section-title">Applications &amp; Software Downloads</h2>
+            <p class="section-subtitle">
+              Discover, explore features, and download proprietary applications developed in-house by Box or Art, led by our creative asset suite.
+            </p>
+          </div>
+
+          <!-- Flagship Software Card -->
+          <div class="flagship-app-card">
+            <div class="flagship-badge">FLAGSHIP SOFTWARE RELEASE</div>
+            <div class="flagship-grid">
+              <div class="flagship-visual">
+                <div class="flagship-mockup-frame">
+                  <div class="mockup-header-dots">
+                    <span></span><span></span><span></span>
+                  </div>
+                  <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Box of Art Application Preview" class="flagship-img">
+                  <div class="mockup-overlay-badge">
+                    <strong>Box of Art Suite</strong>
+                    <span>Version 3.2.0 &bull; Build 2026.11</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flagship-info">
+                <div class="app-version-pill">OFFICIAL STABLE RELEASE</div>
+                <h3 class="flagship-name">Box of Art &mdash; Creative Studio &amp; Asset Engine</h3>
+                <p class="flagship-desc">
+                  The unified desktop and cloud suite built for digital creators, brand managers, and development teams. Manage multi-brand assets, collaborate on design systems, and sync inventory catalogs directly to client storefronts in one seamless canvas.
+                </p>
+
+                <div class="app-highlights">
+                  <div class="highlight-item">
+                    <strong>Unified Asset Canvas</strong>
+                    <span>Centralize vector graphics, 3D assets, tokens, and code snippets.</span>
+                  </div>
+                  <div class="highlight-item">
+                    <strong>Live Storefront Sync</strong>
+                    <span>Publish creative assets and product revisions directly to client storefronts.</span>
+                  </div>
+                </div>
+
+                <div class="download-trigger-row">
+                  <div class="platform-chips" id="flagshipPlatformChips">
+                    <button class="chip active" data-platform="win">Windows x64</button>
+                    <button class="chip" data-platform="mac">macOS Universal</button>
+                    <button class="chip" data-platform="linux">Linux .AppImage</button>
+                    <button class="chip" data-platform="web">Web Cloud App</button>
+                  </div>
+
+                  <div class="download-btn-group">
+                    <button class="btn-primary-glow" id="downloadFlagshipBtn" onclick="appState.triggerDownload('Box of Art Suite', 'v3.2.0')">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                      <span id="flagshipBtnText">Download for Windows (.exe)</span>
+                    </button>
+                    <button class="btn-secondary-ghost" onclick="appState.openAppDetails('box-of-art')">
+                      <span>Release Notes</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Application Family Grid -->
+          <div class="applications-grid" id="appsGrid">
+            <!-- Rendered dynamically via app.js -->
+          </div>
+        </div>
+      </section>
+
+
+      <!-- =========================================================================
+           VIEW 6: ABOUT US (MANIFESTO & ORIGIN PANEL)
+           ========================================================================= -->
+      <section class="platform-content-panel" id="viewAbout">
+        <div class="panel-header-bar">
+          <div class="panel-breadcrumb">
+            <button class="back-dashboard-btn" onclick="appState.switchView('home')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+              <span>Back to Overview</span>
+            </button>
+            <span class="breadcrumb-separator">&bull;</span>
+            <span class="breadcrumb-current">About Box or Art</span>
+          </div>
+
+          <div class="panel-tag-slogan">Studio Philosophy</div>
+        </div>
+
+        <div class="panel-scrollable-body">
+          <div class="about-hero-grid">
+            <div class="about-story-card">
+              <span class="manifesto-pill">THE BOX OR ART MANIFESTO</span>
+              <h3>"A Box without Art is an empty container. Art without a Box has nowhere to go."</h3>
+              <p>
+                The name <strong>Box or Art</strong> is rooted in balance. "The Box" represents structure, architecture, high-performance Java code, security, scalable databases, and operational precision. "The Art" represents soul, daring aesthetic design, storytelling, emotive branding, and magnetic digital experiences.
+              </p>
+              <p>
+                We do not build generic template sites that gather dust. We build dynamic digital ecosystems where client brands thrive, products sell, and proprietary software solves real-world operational friction.
+              </p>
+
+              <div class="slogan-triad">
+                <div class="triad-item">
+                  <div class="triad-verb">CREATE.</div>
+                  <p>Design iconic identities and write clean, battle-tested software architecture.</p>
+                </div>
+                <div class="triad-item">
+                  <div class="triad-verb">MARKET.</div>
+                  <p>Broadcast your message to the exact audiences that crave what you build.</p>
+                </div>
+                <div class="triad-item">
+                  <div class="triad-verb">GROW.</div>
+                  <p>Scale revenues, optimize conversions, and manage sustained long-term operations.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-visual-side">
+              <div class="about-image-card">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Box or Art Team" class="about-img">
+                <div class="about-quote-box">
+                  <p>"Our objective is simple: when a partner works with Box or Art, they don't just get a contractor; they get a permanent technical co-founder."</p>
+                  <span class="quote-author">&mdash; Box or Art Studio Principles</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main> <!-- /app-frame -->
+
+  </div> <!-- /canvas-wrapper -->
+
+
+  <!-- =========================================================================
+       MODALS & DRAWERS
+       ========================================================================= -->
+
+  <!-- 1. Interactive Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="appState.closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <div class="cart-header-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        <h3>Your Cart</h3>
+        <span class="cart-item-count-badge" id="cartItemCountText">0 items</span>
+      </div>
+      <button class="modal-close-btn" onclick="appState.closeCart()" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Populated dynamically via app.js -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal-row">
+        <span>Estimated Total</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <p class="cart-note">Multi-brand orders are fulfilled securely in partnership with associated client systems.</p>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="appState.handleCheckout()">
+        <span>Proceed to Secure Checkout</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 2. Start a Project / Contact Inquiry Modal -->
+  <dialog class="modal-backdrop inquiry-modal" id="inquiryModal">
+    <div class="modal-card inquiry-modal-card">
+      <div class="modal-card-header">
+        <div>
+          <span class="modal-eyebrow">CREATE. MARKET. GROW.</span>
+          <h2>Start a Project with Box or Art</h2>
+        </div>
+        <button class="modal-close-btn" onclick="appState.closeInquiryModal()" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="contactForm" onsubmit="appState.handleContactSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactName">Your Name / Organization *</label>
+            <input type="text" id="contactName" placeholder="e.g. Elena Vance" required>
+          </div>
+          <div class="form-group">
+            <label for="contactEmail">Email Address *</label>
+            <input type="email" id="contactEmail" placeholder="elena@company.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contactService">Primary Service Requirement *</label>
+            <select id="contactService" required>
+              <option value="">Select Requirement</option>
+              <option value="Website & Software Development">Full-Stack Development (Java/Spring Boot)</option>
+              <option value="Digital Marketing & Growth">Digital Marketing &amp; Brand Growth</option>
+              <option value="Branding & Graphic Design">Graphic Design &amp; Brand Identity</option>
+              <option value="Digital Account Management">Account &amp; Platform Management</option>
+              <option value="Brand Onboarding into Shop">Brand Partnership &amp; Shop Onboarding</option>
+              <option value="Proprietary Applications & Licenses">Application Licensing &amp; Suite Support</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contactBudget">Estimated Investment / Scope</label>
+            <select id="contactBudget">
+              <option value="Undetermined">To Be Determined</option>
+              <option value="$2,500 - $5,000">$2,500 &mdash; $5,000</option>
+              <option value="$5,000 - $15,000">$5,000 &mdash; $15,000</option>
+              <option value="$15,000 - $50,000+">$15,000 &mdash; $50,000+</option>
+              <option value="Enterprise Partnership">Enterprise Partnership</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Project Details &amp; Objectives *</label>
+          <textarea id="contactMessage" rows="3" placeholder="Tell us about your brand, technical goals, and what success looks like for you..." required></textarea>
+        </div>
+
+        <div class="modal-footer-row">
+          <button type="submit" class="submit-pill-btn">
+            <span>Send Project Brief</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 3. Cinematic Studio Showreel Modal -->
+  <dialog class="modal-backdrop showreel-modal" id="showreelModal">
+    <div class="showreel-card">
+      <div class="showreel-header">
+        <div class="showreel-meta">
+          <span class="live-pill">CINEMATIC REEL</span>
+          <span>Box or Art &mdash; Create. Market. Grow. Retrospective</span>
+        </div>
+        <button class="modal-close-btn light-btn" onclick="appState.closeShowreelModal()" aria-label="Close showreel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="video-container">
+        <video id="reelVideo" poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1280&q=80" controls loop playsinline>
+          <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-luxury-house-exterior-with-swimming-pool-41981-large.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 4. Product Detail & Dual Action Modal -->
+  <dialog class="modal-backdrop" id="productModal">
+    <div class="modal-card product-modal-card">
+      <button class="modal-close-btn absolute-close" onclick="appState.closeProductModal()" aria-label="Close product details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="product-modal-grid">
+        <div class="product-modal-image">
+          <img id="modalProductImg" src="" alt="Product Image">
+          <div class="brand-tag-floating" id="modalProductBrandBadge">Brand</div>
+        </div>
+
+        <div class="product-modal-details">
+          <span class="product-category-eyebrow" id="modalProductCategory">Category</span>
+          <h2 class="modal-product-title" id="modalProductTitle">Product Title</h2>
+          <div class="modal-product-price" id="modalProductPrice">$0.00</div>
+          
+          <p class="modal-product-description" id="modalProductDesc">
+            Product description details.
+          </p>
+
+          <div class="brand-connection-box">
+            <div class="brand-conn-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+            </div>
+            <div>
+              <strong>Client Brand Verification</strong>
+              <p id="modalBrandMetaText">This brand's digital infrastructure is developed and supported by Box or Art.</p>
+            </div>
+          </div>
+
+          <!-- Dual Possibilities: 1) Visit Website, 2) Shop on Platform -->
+          <div class="dual-action-box">
+            <h4>Select Your Preferred Shopping Method:</h4>
+            <div class="dual-buttons-row">
+              <a href="#" target="_blank" rel="noopener noreferrer" class="btn-visit-website" id="modalVisitSiteBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                <span>Visit Client Website</span>
+              </a>
+
+              <button class="btn-buy-platform" id="modalAddToCartBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                <span>Add to Platform Cart</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 5. Universal Search Modal (Cmd + K) -->
+  <dialog class="modal-backdrop search-modal" id="searchModal">
+    <div class="search-card">
+      <div class="search-input-wrapper">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="globalSearchInput" placeholder="Search brands, products, services, or software downloads..." autofocus>
+        <span class="kbd-badge">ESC</span>
+      </div>
+      <div class="search-results-list" id="globalSearchResultsList">
+        <!-- Results dynamically populated -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 6. App Detail & Changelog Modal -->
+  <dialog class="modal-backdrop app-detail-modal" id="appDetailModal">
+    <div class="modal-card app-modal-card">
+      <div class="app-modal-header">
+        <div class="app-modal-title-wrap">
+          <div class="app-modal-icon" id="appModalIcon">BOA</div>
+          <div>
+            <h2 id="appModalName">Application Name</h2>
+            <span class="app-modal-ver" id="appModalVer">v1.0.0</span>
+          </div>
+        </div>
+        <button class="modal-close-btn" onclick="appState.closeAppModal()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="app-modal-body">
+        <p id="appModalDesc">Detailed application description and architecture.</p>
+        
+        <div class="app-features-block">
+          <h4>Key Capabilities</h4>
+          <ul id="appModalFeaturesList"></ul>
+        </div>
+
+        <div class="app-platforms-list" id="appModalPlatforms"></div>
+      </div>
+
+      <div class="app-modal-footer">
+        <button class="btn-primary-glow" id="appModalDownloadBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span id="appModalDownloadText">Download Application</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 7. Frosted Glass Send a Message Modal (Left Bar Messaging Icon) -->
+  <dialog class="modal-backdrop send-message-modal" id="sendMessageModal">
+    <div class="send-msg-card">
+      <button class="send-msg-close" onclick="appState.closeSendMessageModal()" aria-label="Close messaging modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="send-msg-header">
+        <div class="send-msg-icon-ring">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M21.426 2.574a1.2 1.2 0 0 0-1.27-.27L2.88 8.95a1.2 1.2 0 0 0-.08 2.21l7.12 3.16 3.16 7.12a1.2 1.2 0 0 0 1.1.71h.04a1.2 1.2 0 0 0 1.07-.79l6.4-17.5a1.2 1.2 0 0 0-.264-1.286z"/>
+          </svg>
+        </div>
+        <div class="send-msg-divider"></div>
+        <div class="send-msg-titles">
+          <h2>Send a Message</h2>
+          <p>We&rsquo;d love to hear from you!</p>
+        </div>
+      </div>
+
+      <form id="sendMessageForm" class="send-msg-form" onsubmit="appState.handleSendMessageSubmit(event)">
+        <div class="send-msg-field">
+          <label for="msgFullName">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>Full Name</span>
+          </label>
+          <input type="text" id="msgFullName" placeholder="Enter your name..." required>
+        </div>
+
+        <div class="send-msg-field">
+          <label for="msgPhoneNumber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <span>Phone Number</span>
+          </label>
+          <input type="tel" id="msgPhoneNumber" placeholder="Enter your phone number..." required>
+        </div>
+
+        <div class="send-msg-field">
+          <label for="msgBodyText">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <line x1="8" y1="10" x2="8.01" y2="10"></line>
+              <line x1="12" y1="10" x2="12.01" y2="10"></line>
+              <line x1="16" y1="10" x2="16.01" y2="10"></line>
+            </svg>
+            <span>Your Message</span>
+          </label>
+          <textarea id="msgBodyText" rows="3" placeholder="Type your message here..." required></textarea>
+        </div>
+
+        <div class="send-msg-actions">
+          <button type="button" class="btn-msg-reset" onclick="appState.resetSendMessageForm()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span>Reset</span>
+          </button>
+
+          <button type="submit" class="btn-msg-send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.426 2.574a1.2 1.2 0 0 0-1.27-.27L2.88 8.95a1.2 1.2 0 0 0-.08 2.21l7.12 3.16 3.16 7.12a1.2 1.2 0 0 0 1.1.71h.04a1.2 1.2 0 0 0 1.07-.79l6.4-17.5a1.2 1.2 0 0 0-.264-1.286z"/>
+            </svg>
+            <span>Send Message</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Notification Toast -->
+  <div class="toast-notification" id="toastNotification">
+    <div class="toast-icon" id="toastIcon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <div class="toast-content">
+      <strong id="toastTitle">Notification</strong>
+      <span id="toastMessage">Action completed successfully.</span>
+    </div>
+  </div>
+
+  <script src="messaging.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

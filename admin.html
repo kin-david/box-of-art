@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boiete D'Arte - Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <!-- Original background image (assets/background.jpg or .png), fixed behind every view -->
+  <div class="bg-waves" aria-hidden="true"></div>
+
+  <!-- HOME: original navigation landing page (no stats) -->
+  <main id="view-home" class="view active">
+    <div class="landing-brand">
+      <div id="landing-brand-logo"></div>
+      <p>Create. Market. Grow.</p>
+    </div>
+    <div id="landing-navs" class="landing-navs"></div>
+  </main>
+
+  <!-- WORKSPACE: Dashboard and every other section, in one floating light panel -->
+  <div id="view-workspace" class="view">
+    <div class="shell">
+      <aside id="workspace-nav" class="workspace-nav"></aside>
+      <section class="workspace">
+        <header class="topbar">
+          <button id="toggle-nav" class="icon-btn" title="Expand / collapse menu"></button>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <span>Workspace</span><i>/</i><span>Boiete D'Arte</span><i>/</i><strong id="section-title">Dashboard</strong>
+          </nav>
+          <div class="topbar-right">
+            <button id="bell-btn" class="icon-btn plain" title="Notifications"></button>
+            <div class="avatar sm">SA</div>
+          </div>
+        </header>
+        <div id="section-content" class="section-content"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Call icon: independent of both navigation bars -->
+  <button id="call-btn" class="call-btn" title="Call"></button>
+
+  <script src="admin.app.js"></script>
+</body>
+</html>
